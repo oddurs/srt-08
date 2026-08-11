@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SRT-08 · Audible Sorting Unit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="unit">
+  <header class="rail">
+    <div class="plate">
+      <span class="model">SRT‑08</span>
+      <span class="model-sub">Audible Sorting Unit</span>
+    </div>
+    <div class="status">
+      <span class="led" id="led" data-state="ready"></span>
+      <span class="status-text" id="statusText">READY</span>
+    </div>
+  </header>
+
+  <section class="screen-bay">
+    <div class="screen">
+      <canvas id="scope"></canvas>
+      <div class="scanlines" aria-hidden="true"></div>
+    </div>
+    <div class="console-row">
+      <div class="readouts">
+        <div class="lcd"><canvas class="lcd-canvas" id="roCompares" role="img" aria-label="0"></canvas><span class="lcd-label">Comparisons</span></div>
+        <div class="lcd"><canvas class="lcd-canvas" id="roWrites" role="img" aria-label="0"></canvas><span class="lcd-label">Writes</span></div>
+        <div class="lcd"><canvas class="lcd-canvas" id="roTime" role="img" aria-label="0.0s"></canvas><span class="lcd-label">Elapsed</span></div>
+        <div class="lcd"><canvas class="lcd-canvas" id="roN" role="img" aria-label="128"></canvas><span class="lcd-label">Elements</span></div>
+      </div>
+      <canvas id="meter" class="meter" aria-hidden="true"></canvas>
+    </div>
+  </section>
+
+  <section class="controls">
+    <div class="panel-group">
+      <span class="panel-label" id="algoLabel">Program</span>
+      <div class="latch-row" role="radiogroup" aria-labelledby="algoLabel" id="algoRow">
+        <button class="latch" data-algo="bubble">Bubble</button>
+        <button class="latch" data-algo="insertion">Insertion</button>
+        <button class="latch" data-algo="selection">Selection</button>
+        <button class="latch" data-algo="shell">Shell</button>
+        <button class="latch" data-algo="merge">Merge</button>
+        <button class="latch is-on" data-algo="quick">Quick</button>
+        <button class="latch" data-algo="heap">Heap</button>
+        <button class="latch" data-algo="radix">Radix</button>
+        <button class="latch" data-algo="custom">Script</button>
+      </div>
+      <div class="script-bay" id="scriptBay" hidden>
+        <div class="script-head">
+          <span class="label" id="langLabel">Language</span>
+          <div class="latch-row" role="radiogroup" aria-labelledby="langLabel" id="langRow">
+            <button class="latch is-on" data-lang="javascript">JavaScript</button>
+            <button class="latch" data-lang="python">Python</button>
+          </div>
+        </div>
+        <textarea class="code" id="codeInput" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Sorting program source"></textarea>
+        <p class="hint">API — <code>n</code>: length · <code>compare(i, j)</code>: sign of a[i]−a[j] · <code>swap(i, j)</code> · <code>get(i)</code> · <code>set(i, v)</code>. Indexes are 0-based. Your program runs once in a sandboxed worker; the recorded tape plays back at tempo. Limit 2,000,000 ops.</p>
+        <p class="script-error" id="scriptError" hidden></p>
+      </div>
+    </div>
+
+    <div class="control-banks">
+      <div class="panel-group bank">
+        <span class="panel-label">Array</span>
+        <div class="bank-body">
+          <div class="dial" id="sizeDial" tabindex="0" role="slider" aria-label="Elements"></div>
+          <output class="dial-readout" id="sizeOut">128</output>
+        </div>
+        <button class="key" id="shuffleBtn">Shuffle</button>
+      </div>
+
+      <div class="panel-group bank">
+        <span class="panel-label">Clock</span>
+        <div class="bank-body">
+          <div class="dial dial-accent" id="tempoDial" tabindex="0" role="slider" aria-label="Tempo"></div>
+          <output class="dial-readout" id="tempoOut">400 ops/s</output>
+        </div>
+      </div>
+
+      <div class="panel-group bank bank-voice">
+        <span class="panel-label" id="waveLabel">Voice</span>
+        <div class="latch-row" role="radiogroup" aria-labelledby="waveLabel" id="waveRow">
+          <button class="latch" data-wave="sine">Sine</button>
+          <button class="latch is-on" data-wave="triangle">Tri</button>
+          <button class="latch" data-wave="square">Sqr</button>
+          <button class="latch" data-wave="sawtooth">Saw</button>
+          <button class="latch" data-wave="piano">Piano</button>
+        </div>
+        <button class="key" id="muteBtn" aria-pressed="false">Sound on</button>
+      </div>
+
+      <div class="panel-group bank bank-run">
+        <span class="panel-label">Transport</span>
+        <button class="key key-run" id="runBtn">Run</button>
+      </div>
+    </div>
+  </section>
+
+  <footer class="silk">
+    <span>Dinky Instrument Co.</span>
+    <span>SRT‑08 · Ser. № 000834 · 9V ⎓ 300 mA</span>
+  </footer>
+</main>
+
+<p class="caption">Pitch follows value — the white bar is the element under comparison. Sorting ends with a verification sweep.</p>
+
+<script src="app.js"></script>
+</body>
+</html>
